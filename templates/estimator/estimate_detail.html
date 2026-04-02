@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+
+{% block title %}{{ estimate.title }} | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">{{ estimate.title }}</h1>
+    <p class="text-muted small mb-0">{% trans "Updated" %} {{ estimate.updated_at|date:"SHORT_DATETIME_FORMAT" }}</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'estimator:edit' estimate.pk %}">{% trans "Edit" %}</a>
+    <a class="btn btn-outline-secondary" href="{% url 'estimator:pdf' estimate.pk %}">{% trans "Download PDF" %}</a>
+    <form method="post" action="{% url 'estimator:email_pdf' estimate.pk %}" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-secondary">{% trans "Email PDF" %}</button>
+    </form>
+    <form method="post" action="{% url 'estimator:duplicate' estimate.pk %}" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-info">{% trans "Duplicate" %}</button>
+    </form>
+    <a class="btn btn-outline-danger" href="{% url 'estimator:delete' estimate.pk %}">{% trans "Delete" %}</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">{% trans "Totals" %}</div>
+      <div class="card-body">
+        <dl class="row small mb-0">
+          <dt class="col-7">{% trans "Built-up area" %}</dt>
+          <dd class="col-5 text-end">{{ estimate.built_up_sqft|floatformat:2|intcomma }} {% trans "sq ft" %}</dd>
+          <dt class="col-7">{% trans "Cost / sq ft" %}</dt>
+          <dd class="col-5 text-end">₹{{ estimate.cost_per_sqft|floatformat:2|intcomma }}</dd>
+          <dt class="col-7">{% trans "Total" %}</dt>
+          <dd class="col-5 text-end fw-bold">₹{{ estimate.total_cost|floatformat:2|intcomma }}</dd>
+          <dt class="col-7">{% trans "Construction time" %}</dt>
+          <dd class="col-5 text-end">{{ estimate.construction_days }} {% trans "days" %}</dd>
+          {% if estimate.budget_recommendation_sqft %}
+            <dt class="col-7">{% trans "Budget max plot (equiv.)" %}</dt>
+            <dd class="col-5 text-end">{{ estimate.budget_recommendation_sqft|floatformat:2|intcomma }} {% trans "sq ft" %}</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header">{% trans "Inputs" %}</div>
+      <div class="card-body">
+        <dl class="row small mb-0">
+          <dt class="col-sm-4">{% trans "Plot size" %}</dt>
+          <dd class="col-sm-8">{{ estimate.plot_sqft|floatformat:2|intcomma }} {% trans "sq ft" %}</dd>
+          <dt class="col-sm-4">{% trans "Floors" %}</dt>
+          <dd class="col-sm-8">{{ estimate.num_floors }}</dd>
+          <dt class="col-sm-4">{% trans "Rooms" %}</dt>
+          <dd class="col-sm-8">
+            {% trans "Bedrooms" %}: {{ estimate.bedrooms }},
+            {% trans "Kitchens" %}: {{ estimate.kitchens }},
+            {% trans "Bathrooms" %}: {{ estimate.bathrooms }}
+          </dd>
+          <dt class="col-sm-4">{% trans "Quality" %}</dt>
+          <dd class="col-sm-8">{{ estimate.get_quality_display }}</dd>
+          <dt class="col-sm-4">{% trans "Location" %}</dt>
+          <dd class="col-sm-8">{{ estimate.location.city_name }} (×{{ estimate.location.cost_multiplier }})</dd>
+          <dt class="col-sm-4">{% trans "Cement" %}</dt>
+          <dd class="col-sm-8">{{ estimate.cement.name }} (×{{ estimate.cement.price_multiplier }})</dd>
+          <dt class="col-sm-4">{% trans "Steel" %}</dt>
+          <dd class="col-sm-8">{{ estimate.steel.name }} (×{{ estimate.steel.price_multiplier }})</dd>
+          <dt class="col-sm-4">{% trans "Flooring" %}</dt>
+          <dd class="col-sm-8">{{ estimate.flooring.name }} (×{{ estimate.flooring.price_multiplier }})</dd>
+          {% if estimate.budget_amount %}
+            <dt class="col-sm-4">{% trans "Budget" %}</dt>
+            <dd class="col-sm-8">₹{{ estimate.budget_amount|floatformat:2|intcomma }}</dd>
+          {% endif %}
+        </dl>
+        {% if estimate.notes %}
+          <hr>
+          <p class="small mb-0"><strong>{% trans "Notes" %}:</strong> {{ estimate.notes }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 mt-5">{% trans "Cost breakdown" %}</h2>
+{% if estimate.breakdown_lines.count %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <canvas id="chartPie" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <canvas id="chartBar" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="table-responsive mt-3">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>{% trans "Category" %}</th>
+        <th class="text-end">{% trans "Amount" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in estimate.breakdown_lines.all %}
+        <tr>
+          <td>{{ line.label }}</td>
+          <td class="text-end">₹{{ line.amount|floatformat:2|intcomma }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{% if estimate.breakdown_lines.count %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+<script>
+  (function() {
+    const labels = [{% for line in estimate.breakdown_lines.all %}'{{ line.label|escapejs }}'{% if not forloop.last %},{% endif %}{% endfor %}];
+    const data = [{% for line in estimate.breakdown_lines.all %}{{ line.amount }}{% if not forloop.last %},{% endif %}{% endfor %}];
+    const colors = ['#0d6efd','#6610f2','#6f42c1','#d63384','#fd7e14'];
+    if (labels.length && typeof Chart !== 'undefined') {
+      new Chart(document.getElementById('chartPie'), {
+        type: 'pie',
+        data: { labels, datasets: [{ data, backgroundColor: colors }] },
+        options: { plugins: { legend: { position: 'bottom' } } }
+      });
+      new Chart(document.getElementById('chartBar'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: '{% trans "Amount" %}', data, backgroundColor: colors }] },
+        options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+      });
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}

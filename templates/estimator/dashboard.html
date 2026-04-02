@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+
+{% block title %}{% trans "Dashboard" %} | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <h1 class="h3 mb-0">{% trans "Your estimates" %}</h1>
+  <a class="btn btn-primary" href="{% url 'estimator:create' %}">{% trans "New estimate" %}</a>
+</div>
+
+{% if estimates %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>{% trans "Title" %}</th>
+          <th>{% trans "Location" %}</th>
+          <th class="text-end">{% trans "Total" %}</th>
+          <th>{% trans "Updated" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in estimates %}
+          <tr>
+            <td><a href="{% url 'estimator:detail' e.pk %}">{{ e.title }}</a></td>
+            <td>{{ e.location.city_name }}</td>
+            <td class="text-end">₹{{ e.total_cost|floatformat:2|intcomma }}</td>
+            <td>{{ e.updated_at|date:"SHORT_DATETIME_FORMAT" }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'estimator:edit' e.pk %}">{% trans "Edit" %}</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">{% trans "No estimates yet." %} <a href="{% url 'estimator:create' %}">{% trans "Create one" %}</a>.</p>
+{% endif %}
+{% endblock %}

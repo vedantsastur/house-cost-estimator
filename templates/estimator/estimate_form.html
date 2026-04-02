@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ title }} | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-4">{{ title }}</h1>
+    <form id="estimate-form" method="post" novalidate
+          data-preview-url="{% url 'estimator:api_preview' %}"
+          data-csrf="{{ csrf_token }}">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+          {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary">{% trans "Save estimate" %}</button>
+        <a class="btn btn-outline-secondary" href="{% url 'estimator:dashboard' %}">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+  <div class="col-lg-4 mt-4 mt-lg-0">
+    <div class="card shadow-sm sticky-lg-top" style="top: 1rem;">
+      <div class="card-header">{% trans "Live preview" %}</div>
+      <div class="card-body">
+        <p class="mb-1 small text-muted">{% trans "Cost per sq ft (built-up)" %}</p>
+        <p class="fs-4 fw-semibold" id="preview-cost-per-sqft">—</p>
+        <p class="mb-1 small text-muted">{% trans "Total estimate" %}</p>
+        <p class="fs-3 fw-bold text-primary" id="preview-total">—</p>
+        <p class="mb-1 small text-muted">{% trans "Construction time (days)" %}</p>
+        <p class="fw-semibold" id="preview-days">—</p>
+        <p class="mb-1 small text-muted">{% trans "Budget: suggested max plot (sq ft, one floor equiv.)" %}</p>
+        <p class="fw-semibold" id="preview-budget">—</p>
+        <hr>
+        <p class="small text-muted mb-0">{% trans "Preview updates as you type. Server saves authoritative totals." %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ js_config|json_script:"estimate-config" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/estimate_live.js' %}"></script>
+{% endblock %}

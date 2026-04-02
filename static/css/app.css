@@ -1,0 +1,19 @@
+/* App-specific tweaks; Bootstrap handles most layout. */
+body.theme-dark {
+  background-color: #121212;
+  color: #e9ecef;
+}
+
+body.theme-dark .card {
+  background-color: #1e1e1e;
+  border-color: #333;
+  color: #e9ecef;
+}
+
+body.theme-dark .text-muted {
+  color: #adb5bd !important;
+}
+
+body.theme-dark .table {
+  color: inherit;
+}

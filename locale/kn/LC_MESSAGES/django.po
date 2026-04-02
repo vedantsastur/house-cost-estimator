@@ -1,0 +1,266 @@
+# Kannada translations for project UI strings.
+# After editing: django-admin compilemessages (requires GNU gettext)
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "House Cost Estimator"
+msgstr "ಮನೆ ವೆಚ್ಚ ಅಂದಾಜು"
+
+msgid "Dashboard"
+msgstr "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್"
+
+msgid "New estimate"
+msgstr "ಹೊಸ ಅಂದಾಜು"
+
+msgid "Log in"
+msgstr "ಲಾಗ್ ಇನ್"
+
+msgid "Register"
+msgstr "ನೋಂದಣಿ"
+
+msgid "Log out"
+msgstr "ಲಾಗ್ ಔಟ್"
+
+msgid "Profile"
+msgstr "ಪ್ರೊಫೈಲ್"
+
+msgid "Language"
+msgstr "ಭಾಷೆ"
+
+msgid "Toggle theme"
+msgstr "ಥೀಮ್ ಬದಲಾಯಿಸಿ"
+
+msgid "Home"
+msgstr "ಮುಖಪುಟ"
+
+msgid "Plan your build with data-driven cost estimates."
+msgstr "ಡೇಟಾ ಆಧಾರಿತ ವೆಚ್ಚ ಅಂದಾಜುಗಳೊಂದಿಗೆ ನಿಮ್ಮ ನಿರ್ಮಾಣ ಯೋಜಿಸಿ."
+
+msgid "Enter plot size, quality, location, and materials. Get a detailed breakdown, charts, PDF reports, and saved history."
+msgstr "ಪ್ಲಾಟ್ ಗಾತ್ರ, ಗುಣಮಟ್ಟ, ಸ್ಥಳ ಮತ್ತು ವಸ್ತುಗಳನ್ನು ನಮೂದಿಸಿ. ವಿವರವಾದ ವಿಭಜನೆ, ಚಾರ್ಟ್‌ಗಳು, ಪಿಡಿಎಫ್ ವರದಿಗಳು ಮತ್ತು ಉಳಿಸಿದ ಇತಿಹಾಸ ಪಡೆಯಿರಿ."
+
+msgid "Create estimate"
+msgstr "ಅಂದಾಜು ರಚಿಸಿ"
+
+msgid "Get started"
+msgstr "ಪ್ರಾರಂಭಿಸಿ"
+
+msgid "What you get"
+msgstr "ನಿಮಗೆ ಏನು ದೊರೆಯುತ್ತದೆ"
+
+msgid "Quality & location-based cost per sq ft"
+msgstr "ಗುಣಮಟ್ಟ ಮತ್ತು ಸ್ಥಳಾಧಾರಿತ ಪ್ರತಿ ಚ.ಅಡಿ ವೆಚ್ಚ"
+
+msgid "Material, labor, MEP, and miscellaneous split"
+msgstr "ವಸ್ತು, ಕಾರ್ಮಿಕ, ವಿದ್ಯುತ್-ನೀರು ಮತ್ತು ಇತರೆ ವಿಭಜನೆ"
+
+msgid "Construction time estimate"
+msgstr "ನಿರ್ಮಾಣ ಸಮಯ ಅಂದಾಜು"
+
+msgid "Budget-based max area suggestion"
+msgstr "ಬಜೆಟ್ ಆಧಾರಿತ ಗರಿಷ್ಠ ವಿಸ್ತೀರ್ಣ ಸಲಹೆ"
+
+msgid "Export PDF and email reports"
+msgstr "ಪಿಡಿಎಫ್ ಮತ್ತು ಇಮೇಲ್ ವರದಿಗಳನ್ನು ರಫ್ತು ಮಾಡಿ"
+
+msgid "House Construction Cost Estimation System"
+msgstr "ಮನೆ ನಿರ್ಮಾಣ ವೆಚ್ಚ ಅಂದಾಜು ವ್ಯವಸ್ಥೆ"
+
+msgid "Theme updated."
+msgstr "ಥೀಮ್ ನವೀಕರಿಸಲಾಗಿದೆ."
+
+msgid "Already have an account?"
+msgstr "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?"
+
+msgid "No account?"
+msgstr "ಖಾತೆ ಇಲ್ಲವೇ?"
+
+msgid "Your profile"
+msgstr "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್"
+
+msgid "Save"
+msgstr "ಉಳಿಸಿ"
+
+msgid "Your estimates"
+msgstr "ನಿಮ್ಮ ಅಂದಾಜುಗಳು"
+
+msgid "Title"
+msgstr "ಶೀರ್ಷಿಕೆ"
+
+msgid "Location"
+msgstr "ಸ್ಥಳ"
+
+msgid "Total"
+msgstr "ಒಟ್ಟು"
+
+msgid "Updated"
+msgstr "ನವೀಕರಿಸಲಾಗಿದೆ"
+
+msgid "Edit"
+msgstr "ಸಂಪಾದಿಸಿ"
+
+msgid "No estimates yet."
+msgstr "ಇನ್ನೂ ಯಾವುದೇ ಅಂದಾಜುಗಳಿಲ್ಲ."
+
+msgid "Create one"
+msgstr "ಒಂದನ್ನು ರಚಿಸಿ"
+
+msgid "Save estimate"
+msgstr "ಅಂದಾಜು ಉಳಿಸಿ"
+
+msgid "Cancel"
+msgstr "ರದ್ದುಮಾಡಿ"
+
+msgid "Live preview"
+msgstr "ಲೈವ್ ಮುನ್ನೋಟ"
+
+msgid "Cost per sq ft (built-up)"
+msgstr "ಪ್ರತಿ ಚ.ಅಡಿ ವೆಚ್ಚ (ಒಟ್ಟು ನಿರ್ಮಿತ)"
+
+msgid "Total estimate"
+msgstr "ಒಟ್ಟು ಅಂದಾಜು"
+
+msgid "Construction time (days)"
+msgstr "ನಿರ್ಮಾಣ ಸಮಯ (ದಿನಗಳು)"
+
+msgid "Budget: suggested max plot (sq ft, one floor equiv.)"
+msgstr "ಬಜೆಟ್: ಸೂಚಿಸಿದ ಗರಿಷ್ಠ ಪ್ಲಾಟ್ (ಚ.ಅಡಿ, ಒಂದು ಮಹಡಿ ಸಮಾನ)"
+
+msgid "Preview updates as you type. Server saves authoritative totals."
+msgstr "ನೀವು ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಂತೆ ಮುನ್ನೋಟ ನವೀಕರಿಸುತ್ತದೆ. ಪರಿಶೀಲಿತ ಒಟ್ಟುಗಳನ್ನು ಸರ್ವರ್ ಉಳಿಸುತ್ತದೆ."
+
+msgid "Optional"
+msgstr "ಐಚ್ಛಿಕ"
+
+msgid "Download PDF"
+msgstr "ಪಿಡಿಎಫ್ ಡೌನ್‌ಲೋಡ್"
+
+msgid "Email PDF"
+msgstr "ಪಿಡಿಎಫ್ ಇಮೇಲ್"
+
+msgid "Duplicate"
+msgstr "ನಕಲು"
+
+msgid "Delete"
+msgstr "ಅಳಿಸಿ"
+
+msgid "Totals"
+msgstr "ಒಟ್ಟುಗಳು"
+
+msgid "Built-up area"
+msgstr "ಒಟ್ಟು ನಿರ್ಮಿತ ವಿಸ್ತೀರ್ಣ"
+
+msgid "sq ft"
+msgstr "ಚ.ಅಡಿ"
+
+msgid "Cost / sq ft"
+msgstr "ವೆಚ್ಚ / ಚ.ಅಡಿ"
+
+msgid "Construction time"
+msgstr "ನಿರ್ಮಾಣ ಸಮಯ"
+
+msgid "days"
+msgstr "ದಿನಗಳು"
+
+msgid "Budget max plot (equiv.)"
+msgstr "ಬಜೆಟ್ ಗರಿಷ್ಠ ಪ್ಲಾಟ್ (ಸಮಾನ)"
+
+msgid "Inputs"
+msgstr "ಇನ್‌ಪುಟ್‌ಗಳು"
+
+msgid "Plot size"
+msgstr "ಪ್ಲಾಟ್ ಗಾತ್ರ"
+
+msgid "Floors"
+msgstr "ಮಹಡಿಗಳು"
+
+msgid "Rooms"
+msgstr "ಕೊಠಡಿಗಳು"
+
+msgid "Bedrooms"
+msgstr "ಶಯನಕೊಠಡಿಗಳು"
+
+msgid "Kitchens"
+msgstr "ಅಡುಗೆಮನೆಗಳು"
+
+msgid "Bathrooms"
+msgstr "ಸ್ನಾನಗೃಹಗಳು"
+
+msgid "Quality"
+msgstr "ಗುಣಮಟ್ಟ"
+
+msgid "Cement"
+msgstr "ಸಿಮೆಂಟ್"
+
+msgid "Steel"
+msgstr "ಉಕ್ಕು"
+
+msgid "Flooring"
+msgstr "ನೆಲ"
+
+msgid "Budget"
+msgstr "ಬಜೆಟ್"
+
+msgid "Notes"
+msgstr "ಟಿಪ್ಪಣಿಗಳು"
+
+msgid "Cost breakdown"
+msgstr "ವೆಚ್ಚ ವಿಭಜನೆ"
+
+msgid "Category"
+msgstr "ವರ್ಗ"
+
+msgid "Amount"
+msgstr "ಮೊತ್ತ"
+
+msgid "Delete estimate"
+msgstr "ಅಂದಾಜು ಅಳಿಸಿ"
+
+msgid "Delete this estimate?"
+msgstr "ಈ ಅಂದಾಜನ್ನು ಅಳಿಸುವುದೇ?"
+
+msgid "Account created. Welcome!"
+msgstr "ಖಾತೆ ರಚಿಸಲಾಗಿದೆ. ಸ್ವಾಗತ!"
+
+msgid "Profile saved."
+msgstr "ಪ್ರೊಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Estimate saved."
+msgstr "ಅಂದಾಜು ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Estimate updated."
+msgstr "ಅಂದಾಜು ನವೀಕರಿಸಲಾಗಿದೆ."
+
+msgid "Estimate deleted."
+msgstr "ಅಂದಾಜು ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Estimate duplicated."
+msgstr "ಅಂದಾಜು ನಕಲಿಸಲಾಗಿದೆ."
+
+msgid "Add an email address to your profile first."
+msgstr "ಮೊದಲು ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗೆ ಇಮೇಲ್ ವಿಳಾಸ ಸೇರಿಸಿ."
+
+msgid "House cost estimate: %(title)s"
+msgstr "ಮನೆ ವೆಚ್ಚ ಅಂದಾಜು: %(title)s"
+
+msgid "Please find your construction cost estimate attached."
+msgstr "ನಿಮ್ಮ ನಿರ್ಮಾಣ ವೆಚ್ಚ ಅಂದಾಜು ಲಗತ್ತಿಸಲಾಗಿದೆ."
+
+msgid "PDF sent to %(email)s."
+msgstr "ಪಿಡಿಎಫ್ %(email)s ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
+
+msgid "Edit estimate"
+msgstr "ಅಂದಾಜು ಸಂಪಾದಿಸಿ"
+
+msgid "Create account"
+msgstr "ಖಾತೆ ರಚಿಸಿ"
+
+msgid "Username"
+msgstr "ಬಳಕೆದಾರ ಹೆಸರು"
+
+msgid "Password"
+msgstr "ಗುಪ್ತಪದ"
+
+msgid "Copy of %(title)s"
+msgstr "%(title)s ನಕಲು"

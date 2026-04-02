@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete estimate" %} | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h4 mb-3">{% trans "Delete this estimate?" %}</h1>
+    <p>{{ object.title }}</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">{% trans "Delete" %}</button>
+      <a class="btn btn-outline-secondary" href="{% url 'estimator:detail' object.pk %}">{% trans "Cancel" %}</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

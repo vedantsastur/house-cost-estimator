@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Home" %} | {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+  <div class="col-lg-7">
+    <h1 class="display-5 fw-bold mb-3">{% trans "Plan your build with data-driven cost estimates." %}</h1>
+    <p class="lead text-muted">
+      {% trans "Enter plot size, quality, location, and materials. Get a detailed breakdown, charts, PDF reports, and saved history." %}
+    </p>
+    <div class="d-flex gap-2 flex-wrap mt-4">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{% url 'estimator:create' %}">{% trans "Create estimate" %}</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{% url 'estimator:dashboard' %}">{% trans "Dashboard" %}</a>
+      {% else %}
+        <a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">{% trans "Get started" %}</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5 mt-4 mt-lg-0">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 card-title">{% trans "What you get" %}</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">{% trans "Quality & location-based cost per sq ft" %}</li>
+          <li class="mb-2">{% trans "Material, labor, MEP, and miscellaneous split" %}</li>
+          <li class="mb-2">{% trans "Construction time estimate" %}</li>
+          <li class="mb-2">{% trans "Budget-based max area suggestion" %}</li>
+          <li>{% trans "Export PDF and email reports" %}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

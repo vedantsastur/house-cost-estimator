@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ estimate.title }}</title>
+  <style>
+    body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 12px; color: #222; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    h2 { font-size: 14px; margin-top: 16px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+    th { background: #f5f5f5; }
+    .muted { color: #666; font-size: 11px; }
+    .right { text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>{{ estimate.title }}</h1>
+  <p class="muted">Generated {{ estimate.updated_at }} — User: {{ estimate.user.username }}</p>
+
+  <h2>Summary</h2>
+  <table>
+    <tr><th>Built-up area (sq ft)</th><td class="right">{{ estimate.built_up_sqft }}</td></tr>
+    <tr><th>Cost per sq ft</th><td class="right">₹ {{ estimate.cost_per_sqft }}</td></tr>
+    <tr><th>Total estimate</th><td class="right"><strong>₹ {{ estimate.total_cost }}</strong></td></tr>
+    <tr><th>Construction time (days)</th><td class="right">{{ estimate.construction_days }}</td></tr>
+    {% if estimate.budget_recommendation_sqft %}
+      <tr><th>Budget — suggested max plot (sq ft)</th><td class="right">{{ estimate.budget_recommendation_sqft }}</td></tr>
+    {% endif %}
+  </table>
+
+  <h2>Inputs</h2>
+  <table>
+    <tr><th>Plot (sq ft)</th><td class="right">{{ estimate.plot_sqft }}</td></tr>
+    <tr><th>Floors</th><td class="right">{{ estimate.num_floors }}</td></tr>
+    <tr><th>Bedrooms / Kitchens / Bathrooms</th><td class="right">{{ estimate.bedrooms }} / {{ estimate.kitchens }} / {{ estimate.bathrooms }}</td></tr>
+    <tr><th>Quality</th><td class="right">{{ estimate.get_quality_display }}</td></tr>
+    <tr><th>Location</th><td class="right">{{ estimate.location.city_name }}</td></tr>
+    <tr><th>Cement</th><td class="right">{{ estimate.cement.name }}</td></tr>
+    <tr><th>Steel</th><td class="right">{{ estimate.steel.name }}</td></tr>
+    <tr><th>Flooring</th><td class="right">{{ estimate.flooring.name }}</td></tr>
+  </table>
+
+  <h2>Cost breakdown</h2>
+  <table>
+    <thead>
+      <tr><th>Category</th><th class="right">Amount (₹)</th></tr>
+    </thead>
+    <tbody>
+      {% for line in lines %}
+        <tr>
+          <td>{{ line.label }}</td>
+          <td class="right">{{ line.amount }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

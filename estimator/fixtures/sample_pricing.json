@@ -1,0 +1,188 @@
+[
+{
+  "model": "estimator.locationpricing",
+  "pk": 1,
+  "fields": {
+    "city_name": "Mumbai",
+    "slug": "mumbai",
+    "region": "Maharashtra",
+    "cost_multiplier": "1.350",
+    "notes": "",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.locationpricing",
+  "pk": 2,
+  "fields": {
+    "city_name": "Delhi NCR",
+    "slug": "delhi-ncr",
+    "region": "Delhi",
+    "cost_multiplier": "1.280",
+    "notes": "",
+    "is_active": true,
+    "sort_order": 1
+  }
+},
+{
+  "model": "estimator.locationpricing",
+  "pk": 3,
+  "fields": {
+    "city_name": "Bangalore",
+    "slug": "bangalore",
+    "region": "Karnataka",
+    "cost_multiplier": "1.220",
+    "notes": "",
+    "is_active": true,
+    "sort_order": 2
+  }
+},
+{
+  "model": "estimator.locationpricing",
+  "pk": 4,
+  "fields": {
+    "city_name": "Hyderabad",
+    "slug": "hyderabad",
+    "region": "Telangana",
+    "cost_multiplier": "1.100",
+    "notes": "",
+    "is_active": true,
+    "sort_order": 3
+  }
+},
+{
+  "model": "estimator.locationpricing",
+  "pk": 5,
+  "fields": {
+    "city_name": "Pune",
+    "slug": "pune",
+    "region": "Maharashtra",
+    "cost_multiplier": "1.150",
+    "notes": "",
+    "is_active": true,
+    "sort_order": 4
+  }
+},
+{
+  "model": "estimator.locationpricing",
+  "pk": 6,
+  "fields": {
+    "city_name": "Tier-2 City",
+    "slug": "tier-2-city",
+    "region": "India",
+    "cost_multiplier": "0.920",
+    "notes": "",
+    "is_active": true,
+    "sort_order": 5
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 1,
+  "fields": {
+    "name": "OPC 43",
+    "slug": "opc-43",
+    "category": "cement",
+    "price_multiplier": "0.950",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 2,
+  "fields": {
+    "name": "OPC 53",
+    "slug": "opc-53",
+    "category": "cement",
+    "price_multiplier": "1.000",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 3,
+  "fields": {
+    "name": "PPC",
+    "slug": "ppc",
+    "category": "cement",
+    "price_multiplier": "0.980",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 4,
+  "fields": {
+    "name": "Fe415",
+    "slug": "fe415",
+    "category": "steel",
+    "price_multiplier": "0.960",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 5,
+  "fields": {
+    "name": "Fe500",
+    "slug": "fe500",
+    "category": "steel",
+    "price_multiplier": "1.000",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 6,
+  "fields": {
+    "name": "Fe550",
+    "slug": "fe550",
+    "category": "steel",
+    "price_multiplier": "1.080",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 7,
+  "fields": {
+    "name": "Ceramic",
+    "slug": "ceramic",
+    "category": "flooring",
+    "price_multiplier": "0.920",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 8,
+  "fields": {
+    "name": "Vitrified",
+    "slug": "vitrified",
+    "category": "flooring",
+    "price_multiplier": "1.000",
+    "is_active": true,
+    "sort_order": 0
+  }
+},
+{
+  "model": "estimator.materialoption",
+  "pk": 9,
+  "fields": {
+    "name": "Marble",
+    "slug": "marble",
+    "category": "flooring",
+    "price_multiplier": "1.250",
+    "is_active": true,
+    "sort_order": 0
+  }
+}
+]
